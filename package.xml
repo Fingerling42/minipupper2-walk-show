@@ -4,7 +4,7 @@
   <name>minipupper2-walk-show</name>
   <version>0.0.0</version>
   <description>Local walk and dance show for Mini Pupper 2</description>
-  <maintainer email="fingerling42@proton.me">Ivan Berman</maintainer>
+  <maintainer email="bermanivan42@gmail.com">ivan</maintainer>
   <license>Apache-2.0</license>
 
   <depend>ament_index_python</depend>
@@ -12,7 +12,9 @@
   <depend>launch</depend>
   <depend>launch_ros</depend>
   <depend>mini_pupper_interfaces</depend>
+  <depend>nav_msgs</depend>
   <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
 
   <exec_depend>mini_pupper_music</exec_depend>
 

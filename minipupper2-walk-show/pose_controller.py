@@ -37,7 +37,12 @@ class MiniPupperPoseController(Node):
         self.pose_reference = Pose()
 
     def publisher_timer_callback(self):
-        self.publisher_.publish(self.pose_state)
+        if not rclpy.ok():
+            return
+        try:
+            self.publisher_.publish(self.pose_state)
+        except Exception:
+            pass
 
     def listener_callback(self, msg):
         self.pose_reference = msg
@@ -97,10 +102,12 @@ def main(args=None) -> None:
             executor.add_node(mini_pupper_pose_controller)
             executor.spin()
         except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
-            mini_pupper_pose_controller.get_logger().warn(
-                'Killing the mini_pupper_pose_controller node...'
-            )
-            executor.remove_node(mini_pupper_pose_controller)
+            pass
+        finally:
+            try:
+                executor.remove_node(mini_pupper_pose_controller)
+            except Exception:
+                pass
             executor.shutdown()
 
 
